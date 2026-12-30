@@ -11,6 +11,16 @@ def show_menu():
     print("0. 종료")
 
 
+def add_word():
+    eng = input("영어 단어: ").strip()
+    kor = input("뜻: ").strip()
+    if not eng or not kor:
+        print("빈칸 없이 입력해 주세요.")
+        return
+    words[eng] = kor
+    print(f"'{eng}' 을(를) 추가했습니다. (총 {len(words)}개)")
+
+
 def main():
     while True:
         show_menu()
@@ -18,7 +28,10 @@ def main():
         if choice == "0":
             print("종료합니다.")
             break
-        print("아직 준비 중인 기능입니다.")
+        elif choice == "1":
+            add_word()
+        else:
+            print("아직 준비 중인 기능입니다.")
 
 
 if __name__ == "__main__":
